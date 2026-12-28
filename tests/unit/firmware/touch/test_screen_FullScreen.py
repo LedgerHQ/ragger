@@ -97,6 +97,11 @@ class TestFullScreen(TestCase):
                 "[$?~+*|",
                 POSITIONS["FullKeyboardSpecialCharacters2"][self.device.type],
             ),
+            (
+                self.screen.keypad,
+                "0123456789",
+                POSITIONS["Keypad"][self.device.type],
+            ),
         ]
         self.assertEqual(self.backend.finger_touch.call_count, 0)
         for layout, word, positions in layouts_word_positions:
@@ -111,6 +116,10 @@ class TestFullScreen(TestCase):
             self.assertEqual(self.backend.finger_touch.call_args, ((*positions["back"],),))
 
             self.backend.finger_touch.reset_mock()
+
+    def test_keypad_validate(self):
+        self.screen.keypad.validate()
+        self.backend.finger_touch.assert_called_once_with(*POSITIONS["Keypad"][self.device.type]["validate"])
 
     def test_keyboards_change_layout(self):
         layouts_positions = [

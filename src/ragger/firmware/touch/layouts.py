@@ -74,6 +74,13 @@ class FullKeyboardSpecialCharacters2(_FullKeyboardSpecialCharacters):
     pass
 
 
+class Keypad(_GenericKeyboard):
+    """Numeric keypad, with digits in the regular order (not shuffled)."""
+
+    def validate(self):
+        self.client.finger_touch(*self.positions["validate"])
+
+
 class _TappableElement(Element):
     def tap(self):
         self.client.finger_touch(*self.positions)

@@ -30,6 +30,7 @@ from .layouts import (
     FullKeyboardSpecialCharacters2,
     InfoFooter,
     InfoHeader,
+    Keypad,
     LeftHeader,
     LetterOnlyKeyboard,
     NavigationHeader,
@@ -151,6 +152,7 @@ class FullScreen(metaclass=MetaScreen):
     full_keyboard_letters: FullKeyboardLetters
     full_keyboard_special_characters_1: FullKeyboardSpecialCharacters1
     full_keyboard_special_characters_2: FullKeyboardSpecialCharacters2
+    keypad: Keypad
     centered_footer: CenteredFooter
     cancel_footer: CancelFooter
     exit_footer: ExitFooter
@@ -180,6 +182,7 @@ class FullScreen(metaclass=MetaScreen):
     layout_full_keyboard_letters = FullKeyboardLetters
     layout_full_keyboard_special_characters_1 = FullKeyboardSpecialCharacters1
     layout_full_keyboard_special_characters_2 = FullKeyboardSpecialCharacters2
+    layout_keypad = Keypad
     # possible footers
     layout_centered_footer = CenteredFooter
     layout_cancel_footer = CancelFooter

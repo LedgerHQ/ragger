@@ -50,6 +50,9 @@ class NavInsID(BaseNavInsID):
     KB_LETTERS_WRITE = auto()
     KB_SPECIAL_CHAR_1_WRITE = auto()
     KB_SPECIAL_CHAR_2_WRITE = auto()
+    KEYPAD_WRITE = auto()
+    KEYPAD_BACK = auto()
+    KEYPAD_VALIDATE = auto()
     # possible footers
     CENTERED_FOOTER_TAP = auto()
     CANCEL_FOOTER_TAP = auto()

@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - conftest: `--api-level` sets the API level used by Speculos, needed for applications built from the SDK master branch
+- Touch `Keypad` layout, with the `KEYPAD_WRITE`, `KEYPAD_BACK` and `KEYPAD_VALIDATE` navigation instructions. The digits
+  must not be shuffled
 
 ### Changed
 

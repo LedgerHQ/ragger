@@ -700,6 +700,81 @@ POSITIONS = {
             " ": Position(190, 370),
         },
     },
+    "Keypad": {
+        # Digits are at these positions only if the keypad is not shuffled
+        DeviceType.STAX: {
+            # first line
+            "1": Position(67, 308),
+            "2": Position(200, 308),
+            "3": Position(333, 308),
+            # second line
+            "4": Position(67, 412),
+            "5": Position(200, 412),
+            "6": Position(333, 412),
+            # third line
+            "7": Position(67, 516),
+            "8": Position(200, 516),
+            "9": Position(333, 516),
+            # fourth and last line
+            "back": Position(67, 620),
+            "0": Position(200, 620),
+            "validate": Position(333, 620),
+        },
+        DeviceType.FLEX: {
+            # first line
+            "1": Position(80, 292),
+            "2": Position(240, 292),
+            "3": Position(400, 292),
+            # second line
+            "4": Position(80, 380),
+            "5": Position(240, 380),
+            "6": Position(400, 380),
+            # third line
+            "7": Position(80, 468),
+            "8": Position(240, 468),
+            "9": Position(400, 468),
+            # fourth and last line
+            "back": Position(80, 556),
+            "0": Position(240, 556),
+            "validate": Position(400, 556),
+        },
+        DeviceType.APEX_P: {
+            # first line
+            "1": Position(50, 190),
+            "2": Position(150, 190),
+            "3": Position(250, 190),
+            # second line
+            "4": Position(50, 250),
+            "5": Position(150, 250),
+            "6": Position(250, 250),
+            # third line
+            "7": Position(50, 310),
+            "8": Position(150, 310),
+            "9": Position(250, 310),
+            # fourth and last line
+            "back": Position(50, 370),
+            "0": Position(150, 370),
+            "validate": Position(250, 370),
+        },
+        DeviceType.APEX_M: {
+            # first line
+            "1": Position(50, 190),
+            "2": Position(150, 190),
+            "3": Position(250, 190),
+            # second line
+            "4": Position(50, 250),
+            "5": Position(150, 250),
+            "6": Position(250, 250),
+            # third line
+            "7": Position(50, 310),
+            "8": Position(150, 310),
+            "9": Position(250, 310),
+            # fourth and last line
+            "back": Position(50, 370),
+            "0": Position(150, 370),
+            "validate": Position(250, 370),
+        },
+    },
     "TappableCenter": {
         DeviceType.STAX: STAX_CENTER,
         DeviceType.FLEX: FLEX_CENTER,
