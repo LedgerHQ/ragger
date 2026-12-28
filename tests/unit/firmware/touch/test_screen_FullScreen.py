@@ -58,6 +58,23 @@ class TestFullScreen(TestCase):
             self.assertEqual(self.backend.finger_touch.call_count, call_number)
             self.assertEqual(self.backend.finger_touch.call_args, ((*position[index],),))
 
+    def test_choice_list_bounds(self):
+        for device_type, last_index in [
+            (DeviceType.STAX, 6),
+            (DeviceType.FLEX, 5),
+            (DeviceType.APEX_P, 5),
+            (DeviceType.APEX_M, 5),
+        ]:
+            device = Devices.get_by_type(device_type)
+            choice_list = FullScreen(self.backend, device).choice_list
+            for index in range(1, last_index + 1):
+                choice_list.choose(index)
+                _, y = self.backend.finger_touch.call_args.args
+                self.assertLess(y, device.resolution.y)
+            for index in (0, last_index + 1):
+                with self.assertRaises(ValueError):
+                    choice_list.choose(index)
+
     def test_keyboards_common_functions(self):
         layouts_word_positions = [
             (

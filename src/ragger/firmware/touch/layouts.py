@@ -24,8 +24,8 @@ from .element import Element
 
 class ChoiceList(Element):
     def choose(self, index: int):
-        if not 1 <= index <= 6:
-            raise ValueError("Choice index must be in [1, 6]")
+        if index not in self.positions:
+            raise ValueError(f"Choice index must be in [1, {len(self.positions)}]")
         self.client.finger_touch(*self.positions[index])
 
 

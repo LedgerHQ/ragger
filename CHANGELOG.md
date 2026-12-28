@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Speculos backend: `--model` is no longer given to Speculos, which reads the device model from the application binary.
   A `ValueError` is raised if the binary was not built for the requested device, or has no `ledger.target` section
 
+### Fixed
+
+- Touch `ChoiceList`: the 6th choice is supported on Stax, and an index out of the device range raises a `ValueError`
+  instead of a `KeyError`
+
 ## [1.50.0] - 2026-11-24
 
 ### Added

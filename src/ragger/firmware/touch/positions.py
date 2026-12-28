@@ -89,12 +89,13 @@ POSITIONS = {
     },
     "ChoiceList": {
         DeviceType.STAX: {
-            # Up to 5 choices in a list
+            # Up to 6 choices in a list
             1: Position(STAX_X_CENTER, 140),
             2: Position(STAX_X_CENTER, 235),
             3: Position(STAX_X_CENTER, 330),
             4: Position(STAX_X_CENTER, 425),
             5: Position(STAX_X_CENTER, 520),
+            6: Position(STAX_X_CENTER, 615),
         },
         DeviceType.FLEX: {
             # Up to 5 choices in a list
