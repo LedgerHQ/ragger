@@ -140,12 +140,12 @@ POSITIONS = {
         DeviceType.APEX_P: {
             # On Apex, suggestions are on a single line
             1: Position(80, 190),
-            2: Position(220, 300),
+            2: Position(220, 190),
         },
         DeviceType.APEX_M: {
             # On Apex, suggestions are on a single line
             1: Position(80, 190),
-            2: Position(220, 300),
+            2: Position(220, 190),
         },
     },
     "LetterOnlyKeyboard": {

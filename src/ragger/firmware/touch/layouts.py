@@ -31,8 +31,8 @@ class ChoiceList(Element):
 
 class Suggestions(Element):
     def choose(self, index: int):
-        if not 1 <= index <= 4:
-            raise ValueError("Suggestion index must be in [1, 4]")
+        if index not in self.positions:
+            raise ValueError(f"Suggestion index must be in [1, {len(self.positions)}]")
         self.client.finger_touch(*self.positions[index])
 
 

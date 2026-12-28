@@ -75,6 +75,22 @@ class TestFullScreen(TestCase):
                 with self.assertRaises(ValueError):
                     choice_list.choose(index)
 
+    def test_suggestions_bounds(self):
+        for device_type, last_index in [
+            (DeviceType.STAX, 4),
+            (DeviceType.FLEX, 2),
+            (DeviceType.APEX_P, 2),
+            (DeviceType.APEX_M, 2),
+        ]:
+            suggestions = FullScreen(self.backend, Devices.get_by_type(device_type)).suggestions
+            for index in range(1, last_index + 1):
+                suggestions.choose(index)
+            for index in (0, last_index + 1):
+                with self.assertRaises(ValueError):
+                    suggestions.choose(index)
+            # suggestions are displayed by rows of two
+            self.assertEqual(suggestions.positions[1].y, suggestions.positions[2].y)
+
     def test_keyboards_common_functions(self):
         layouts_word_positions = [
             (

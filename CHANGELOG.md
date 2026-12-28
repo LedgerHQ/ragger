@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Touch `ChoiceList`: the 6th choice is supported on Stax, and an index out of the device range raises a `ValueError`
   instead of a `KeyError`
+- Touch `Suggestions`: the 2nd suggestion is at the right height on Apex, and an index out of the device range raises a
+  `ValueError` instead of a `KeyError`
 
 ## [1.50.0] - 2026-11-24
 
