@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- conftest: `--api-level` sets the API level used by Speculos, needed for applications built from the SDK master branch
+
+### Changed
+
+- Speculos backend: `--model` is no longer given to Speculos, which reads the device model from the application binary.
+  A `ValueError` is raised if the binary was not built for the requested device, or has no `ledger.target` section
+
 ## [1.50.0] - 2026-11-24
 
 ### Added

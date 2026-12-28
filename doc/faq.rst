@@ -19,13 +19,16 @@ command line, which should look like:
 
 .. code-block:: bash
 
-  /usr/bin/python3 -m speculos --model nanos --sdk 2.1 --display headless /<absolute_path>/<application_name>.elf
+  /usr/bin/python3 -m speculos --display headless --api-port 5000 --apdu-port 5001 /<absolute_path>/<application_name>.elf
 
 Try and launch this command line by itself to try and see the original error. It
 could be that:
 
 - the application ELF file does not exists
-- the ``model`` or ``sdk`` version does not exists
+- the device model or the API level of the application is not supported by the
+  installed Speculos version
+- the application is built from the SDK master branch, and its API level must be
+  given with ``--api-level``
 - Speculos is already started elsewhere, and the network port are not available
 - Speculos is not installed
 - ``qemu-arm-static`` (used by Speculos under the hook) is not installed
