@@ -701,7 +701,7 @@ POSITIONS = {
         },
     },
     "Keypad": {
-        # Digits are at these positions only if the keypad is not shuffled
+        # Regular order of the digits, which differs on a shuffled keypad
         DeviceType.STAX: {
             # first line
             "1": Position(67, 308),
