@@ -990,24 +990,28 @@ POSITIONS = {
     "UseCaseAddressConfirmation": {
         DeviceType.STAX: {
             "tap": STAX_BUTTON_ABOVE_LOWER_MIDDLE,
+            "show_qr": Position(64, 520),
             "exit_qr": STAX_BUTTON_LOWER_MIDDLE,
             "confirm": STAX_BUTTON_ABOVE_LOWER_MIDDLE,
             "cancel": STAX_BUTTON_LOWER_LEFT,
         },
         DeviceType.FLEX: {
             "tap": FLEX_BUTTON_ABOVE_LOWER_MIDDLE,
+            "show_qr": Position(76, 436),
             "exit_qr": FLEX_BUTTON_LOWER_MIDDLE,
             "confirm": FLEX_BUTTON_ABOVE_LOWER_MIDDLE,
             "cancel": FLEX_BUTTON_LOWER_LEFT,
         },
         DeviceType.APEX_P: {
             "tap": APEX_P_BUTTON_ABOVE_LOWER_MIDDLE,
+            "show_qr": Position(43, 296),
             "exit_qr": APEX_P_BUTTON_LOWER_MIDDLE,
             "confirm": APEX_P_BUTTON_ABOVE_LOWER_MIDDLE,
             "cancel": APEX_P_BUTTON_LOWER_LEFT,
         },
         DeviceType.APEX_M: {
             "tap": APEX_M_BUTTON_ABOVE_LOWER_MIDDLE,
+            "show_qr": Position(43, 296),
             "exit_qr": APEX_M_BUTTON_LOWER_MIDDLE,
             "confirm": APEX_M_BUTTON_ABOVE_LOWER_MIDDLE,
             "cancel": APEX_M_BUTTON_LOWER_LEFT,

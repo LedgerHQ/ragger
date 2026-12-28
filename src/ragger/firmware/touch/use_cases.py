@@ -101,6 +101,9 @@ class UseCaseAddressConfirmation(Element):
     def tap(self):
         self.client.finger_touch(*self.positions["tap"])
 
+    def show_qr(self):
+        self.client.finger_touch(*self.positions["show_qr"])
+
     def exit_qr(self):
         self.client.finger_touch(*self.positions["exit_qr"])
 

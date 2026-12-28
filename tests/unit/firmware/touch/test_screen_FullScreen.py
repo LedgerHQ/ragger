@@ -117,6 +117,10 @@ class TestFullScreen(TestCase):
 
             self.backend.finger_touch.reset_mock()
 
+    def test_address_confirmation_show_qr(self):
+        self.screen.address_confirmation.show_qr()
+        self.backend.finger_touch.assert_called_once_with(*POSITIONS["UseCaseAddressConfirmation"][self.device.type]["show_qr"])
+
     def test_keypad_validate(self):
         self.screen.keypad.validate()
         self.backend.finger_touch.assert_called_once_with(*POSITIONS["Keypad"][self.device.type]["validate"])
