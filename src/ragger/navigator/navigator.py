@@ -513,11 +513,6 @@ class Navigator(ABC):  # noqa: B024
         """
         idx = snap_start_idx
         start = time()
-        if not isinstance(self._backend, SpeculosBackend):
-            # Update timeout default value for other backends. User needs time to
-            # to perform actions.
-            if timeout == 30:
-                timeout = 200
 
         self._backend.pause_ticker()
 

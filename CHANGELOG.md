@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ValueError` instead of a `KeyError`
 - Navigator: with the Speculos backend, an intermediate screen no longer fails the snapshot comparison, the expected
   screen is awaited for up to 2 seconds
+- Navigator: with a physical backend, `navigate_until_text*` no longer replaces an explicit `timeout=30` by 200 seconds
 
 ## [1.50.0] - 2026-11-24
 
