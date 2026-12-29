@@ -20,6 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Speculos backend: `--model` is no longer given to Speculos, which reads the device model from the application binary.
   A `ValueError` is raised if the binary was not built for the requested device, or has no `ledger.target` section
 
+### Removed
+
+- Navigator: unused `GOLDEN_INSTRUCTION_SLEEP_MULTIPLIER_FIRST`, `GOLDEN_INSTRUCTION_SLEEP_MULTIPLIER_MIDDLE` and
+  `GOLDEN_INSTRUCTION_SLEEP_MULTIPLIER_LAST` constants. `LAST_SCREEN_UPDATE_TIMEOUT` is renamed `SCREEN_UPDATE_TIMEOUT`
+
 ### Fixed
 
 - Touch `ChoiceList`: the 6th choice is supported on Stax, and an index out of the device range raises a `ValueError`

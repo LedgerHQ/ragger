@@ -37,10 +37,6 @@ InstructionType = NavIns | BaseNavInsID
 
 
 class Navigator(ABC):  # noqa: B024
-    GOLDEN_INSTRUCTION_SLEEP_MULTIPLIER_FIRST = 2
-    GOLDEN_INSTRUCTION_SLEEP_MULTIPLIER_MIDDLE = 5
-    GOLDEN_INSTRUCTION_SLEEP_MULTIPLIER_LAST = 2
-
     def __init__(
         self,
         backend: BackendInterface,
