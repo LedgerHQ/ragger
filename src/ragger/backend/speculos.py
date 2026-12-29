@@ -385,6 +385,16 @@ class SpeculosBackend(BackendInterface):
         # Update self._last_screenshot to use it as reference for next calls
         self._last_screenshot = screenshot
 
+    def update_reference_screen(self) -> None:
+        """
+        Use the current screen as reference for the next screen change, without waiting.
+
+        :return: None
+        :rtype: NoneType
+        """
+        self._check_async_error()
+        self._last_screenshot = BytesIO(self._client.get_screenshot())
+
     def wait_for_home_screen(self, timeout: float = 10.0) -> None:
         if screenshot_equal(self._last_screenshot, self._home_screenshot):
             return

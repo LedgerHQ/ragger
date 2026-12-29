@@ -67,3 +67,25 @@ instance. This behavior can be change with the three other options:
 
 From that, every higher-level error management can be performed on top of
 ``Ragger``.
+
+Why does my navigation randomly catch an intermediate screen?
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+After each instruction, ``Ragger`` waits for the screen to change. Some actions
+trigger several changes in a row, for instance writing a word on a keyboard, or
+selecting an item in a list. Depending on the speed of the host, the first change
+can be an intermediate screen.
+
+When comparing :term:`golden snapshots <Golden snapshot>` with the
+:py:class:`SpeculosBackend <ragger.backend.SpeculosBackend>`, the expected screen
+is awaited for up to 2 seconds. In the other cases, an intermediate screen can
+still be caught:
+
+- without snapshot comparison (``navigate``), the next instruction can be played
+  too early,
+- with ``--golden_run``, the intermediate screen can be recorded: always review
+  the generated snapshots.
+
+Rather than adding arbitrary ``sleep``, wait for a text of the expected screen,
+with the ``NavInsID.WAIT_FOR_TEXT_ON_SCREEN`` instruction or the
+``navigate_until_text`` and ``navigate_until_text_and_compare`` methods.

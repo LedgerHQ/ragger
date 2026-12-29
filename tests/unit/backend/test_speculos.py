@@ -75,6 +75,16 @@ class TestSpeculosBackend(TestCase):
         with self.assertRaises(ValueError):
             self._init_with_target(DeviceType.STAX, None)
 
+    def test_update_reference_screen(self):
+        with patch("ragger.backend.speculos.SpeculosClient"):
+            backend = SpeculosBackend(APPNAME, self.nanos)
+        backend._client.get_screenshot.return_value = b"current screen"
+        # The screen is already the reference one
+        backend._last_screenshot = BytesIO(b"current screen")
+        backend.update_reference_screen()
+        self.assertEqual(backend._last_screenshot.getvalue(), b"current screen")
+        backend._client.ticker_ctl.assert_not_called()
+
     def test___init__xdist_worker_ports(self):
         with patch.dict(environ, {"PYTEST_XDIST_WORKER": "gw3"}):
             b = SpeculosBackend(APPNAME, self.nanos)

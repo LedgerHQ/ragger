@@ -118,6 +118,50 @@ class TestNavigator(TestCase):
         with self.assertRaises(AssertionError):
             self.navigator._compare_snap(self.pathdir, self.pathdir, 1)
 
+    def test_compare_snap_intermediate_screen(self):
+        backend = MagicMock(spec=SpeculosBackend)
+        navigator = Navigator(backend, self.device, self.callbacks)
+        backend.compare_screen_with_snapshot.side_effect = [False, False, True]
+        self.assertIsNone(navigator._compare_snap(self.pathdir, self.pathdir, 1))
+        self.assertEqual(backend.compare_screen_with_snapshot.call_count, 3)
+        backend.update_reference_screen.assert_called_once_with()
+        backend.wait_for_screen_change.assert_not_called()
+
+    def test_compare_snap_expected_screen_after_ticks(self):
+        backend = MagicMock(spec=SpeculosBackend)
+        navigator = Navigator(backend, self.device, self.callbacks)
+        # The expected screen is only displayed once the app has received 3 ticks
+        backend.compare_screen_with_snapshot.side_effect = lambda *_, **__: backend.send_tick.call_count >= 3
+        self.assertIsNone(navigator._compare_snap(self.pathdir, self.pathdir, 1))
+        self.assertEqual(backend.send_tick.call_count, 3)
+        backend.update_reference_screen.assert_called_once_with()
+        backend.wait_for_screen_change.assert_not_called()
+
+    def test_compare_snap_first_match_does_not_wait(self):
+        backend = MagicMock(spec=SpeculosBackend)
+        navigator = Navigator(backend, self.device, self.callbacks)
+        backend.compare_screen_with_snapshot.return_value = True
+        navigator._compare_snap(self.pathdir, self.pathdir, 1)
+        self.assertEqual(backend.compare_screen_with_snapshot.call_count, 1)
+        backend.update_reference_screen.assert_not_called()
+
+    def test_compare_snap_speculos_nok_raises(self):
+        backend = MagicMock(spec=SpeculosBackend)
+        navigator = Navigator(backend, self.device, self.callbacks)
+        backend.compare_screen_with_snapshot.return_value = False
+        with patch("ragger.navigator.navigator.SCREEN_UPDATE_TIMEOUT", 0.2):
+            with self.assertRaises(AssertionError):
+                navigator._compare_snap(self.pathdir, self.pathdir, 1)
+        backend.update_reference_screen.assert_not_called()
+
+    def test_compare_snap_physical_backend_single_try(self):
+        backend = MagicMock(spec=LedgerCommBackend)
+        navigator = Navigator(backend, self.device, self.callbacks)
+        backend.compare_screen_with_snapshot.return_value = False
+        with self.assertRaises(AssertionError):
+            navigator._compare_snap(self.pathdir, self.pathdir, 1)
+        self.assertEqual(backend.compare_screen_with_snapshot.call_count, 1)
+
     def test__run_instructions_nok_no_callback(self):
         instruction = NavIns(NavInsID.WAIT)
         with self.assertRaises(NotImplementedError):
@@ -312,6 +356,6 @@ class TestNavigator(TestCase):
         self.navigator._run_instruction = MagicMock()
         self.navigator._compare_snap_with_timeout = MagicMock()
         self.navigator._compare_snap_with_timeout.return_value = True
-        with patch("ragger.navigator.navigator.LAST_SCREEN_UPDATE_TIMEOUT", 0):
+        with patch("ragger.navigator.navigator.SCREEN_UPDATE_TIMEOUT", 0):
             with self.assertRaises(TimeoutError):
                 self.navigator.navigate_until_snap(NavInsID.WAIT, NavInsID.WAIT, Path(), Path(), "", "", timeout=0)

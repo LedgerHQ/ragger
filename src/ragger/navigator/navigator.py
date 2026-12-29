@@ -18,7 +18,7 @@ from abc import ABC
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from time import time
+from time import sleep, time
 
 from ledgered.devices import Device
 
@@ -27,7 +27,12 @@ from ragger.utils import Crop
 
 from .instruction import BaseNavInsID, NavIns, NavInsID
 
-LAST_SCREEN_UPDATE_TIMEOUT = 2
+# Maximum time, in seconds, given to the screen to be updated
+SCREEN_UPDATE_TIMEOUT = 2.0
+# Maximum time, in seconds, of a single comparison try when looping over snapshots
+SNAP_COMPARE_TIMEOUT = 0.5
+# Period, in seconds, of the Speculos ticker (Speculos is optional, so it is not imported from there)
+TICKER_DELAY = 0.1
 InstructionType = NavIns | BaseNavInsID
 
 
@@ -114,8 +119,21 @@ class Navigator(ABC):  # noqa: B024
         golden = self._get_snap_path(snaps_golden_path, index)
         tmp = self._get_snap_path(snaps_tmp_path, index)
 
-        if not self._backend.compare_screen_with_snapshot(golden, tmp_snap_path=tmp, golden_run=self._golden_run):
-            raise AssertionError(f"Screen does not match golden '{tmp}'")
+        if self._backend.compare_screen_with_snapshot(golden, tmp_snap_path=tmp, golden_run=self._golden_run):
+            return
+
+        # The screen may still be an intermediate one: wait for the expected one.
+        if isinstance(self._backend, SpeculosBackend):
+            for _ in range(int(SCREEN_UPDATE_TIMEOUT / TICKER_DELAY)):
+                # The ticker is paused during the navigation: send a tick to let the app update its screen.
+                self._backend.send_tick()
+                if self._backend.compare_screen_with_snapshot(golden, tmp_snap_path=tmp):
+                    # Make the backend use the final screen as reference for the next screen change.
+                    self._backend.update_reference_screen()
+                    return
+                sleep(TICKER_DELAY)
+
+        raise AssertionError(f"Screen does not match golden '{tmp}'")
 
     def add_callback(self, ins_id: BaseNavInsID, callback: Callable, override: bool = True) -> None:
         """
@@ -408,7 +426,9 @@ class Navigator(ABC):  # noqa: B024
 
         # Check if the first snapshot is found before going in the navigation loop.
         # It saves time in non-nominal cases where the navigation flow does not start.
-        if self._compare_snap_with_timeout(first_golden_snap, timeout_s=2, crop=crop_first, tmp_snap_path=tmp_snap_path):
+        if self._compare_snap_with_timeout(
+            first_golden_snap, timeout_s=SCREEN_UPDATE_TIMEOUT, crop=crop_first, tmp_snap_path=tmp_snap_path
+        ):
             start = time()
             # Navigate until the last snapshot specified in argument is found.
             while True:
@@ -418,7 +438,7 @@ class Navigator(ABC):  # noqa: B024
 
                 if self._compare_snap_with_timeout(
                     last_golden_snap,
-                    timeout_s=0.5,
+                    timeout_s=SNAP_COMPARE_TIMEOUT,
                     crop=crop_last,
                     tmp_snap_path=tmp_snap_path,
                 ):
@@ -438,9 +458,9 @@ class Navigator(ABC):  # noqa: B024
 
             # Make sure there is a screen update after the final action.
             start = time()
-            while self._compare_snap_with_timeout(last_golden_snap, timeout_s=0.5, crop=crop_last):
+            while self._compare_snap_with_timeout(last_golden_snap, timeout_s=SNAP_COMPARE_TIMEOUT, crop=crop_last):
                 now = time()
-                if now - start > LAST_SCREEN_UPDATE_TIMEOUT:
+                if now - start > SCREEN_UPDATE_TIMEOUT:
                     raise TimeoutError(f"Timeout waiting for screen change after last snapshot : {last_golden_snap}")
         else:
             raise ValueError(f"Could not find first snapshot {first_golden_snap}")
