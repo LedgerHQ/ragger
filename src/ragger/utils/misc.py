@@ -37,6 +37,7 @@ def find_library_application(base_dir: Path, name: str, device: str) -> Path:
     ``<directory>/<application name>_<device name>.elf``
     Example: ``tests/elfs/exchange_nanox.elf``
     The directory and resulting path existence are checked.
+
     :param base_dir: The directory where the application ELF is
     :type base_dir: Path
     :param name: The name of the application
@@ -58,8 +59,10 @@ def find_application(base_dir: Path, device: str, sdk: str) -> Path:
     """
     Search for an application binary, expecting it to be located in a typical build
     directory tree, depending on the SDK:
+
     - "<base_dir>/build/<device>/app.elf" for C SDK
     - "<base_dir>/target/<device>/release/<bin_name>" for Rust SDK
+
     :param base_dir: The root directory where to search the app binary.
     :type base_dir: Path
     :param device: The device type name (ex: 'nanos', 'nanosp', ...)

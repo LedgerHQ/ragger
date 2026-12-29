@@ -94,8 +94,8 @@ class BackendInterface(ABC):
     @property
     def firmware(self) -> Firmware:
         """
-        :return: The currently managed Device.
-        :rtype: Device
+        :return: The Firmware of the currently managed Device (deprecated, use `device`).
+        :rtype: Firmware
         """
         warn(DEPRECATION_MESSAGE, stacklevel=2)
         return Firmware(self._device.type)

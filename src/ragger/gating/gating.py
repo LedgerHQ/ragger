@@ -74,18 +74,17 @@ class GatingDescriptor(TlvSerializable):
         primary_type_hash: bytes | None = None,
     ) -> None:
         """
-        Args:
-            tx_type: Kind of operation the descriptor applies to.
-            address: Contract / program address, in the blockchain raw format; None for a
-                structured message named by its hashes.
-            intro_message: Message displayed by the prelude.
-            tiny_url: URL encoded in the prelude QR code.
-            chain_id: Network identifier, when the blockchain has one.
-            selector: Function selector, schema hash, ... depending on the blockchain.
-            partner: PKI partner signing the descriptor, used when no signature is given.
-            signature: Explicit signature, e.g. to send a tampered one.
-            domain_hash: Domain separator of a structured message.
-            primary_type_hash: Hash of the primary type of a structured message.
+        :param tx_type: Kind of operation the descriptor applies to.
+        :param address: Contract / program address, in the blockchain raw format; None for a
+            structured message named by its hashes.
+        :param intro_message: Message displayed by the prelude.
+        :param tiny_url: URL encoded in the prelude QR code.
+        :param chain_id: Network identifier, when the blockchain has one.
+        :param selector: Function selector, schema hash, ... depending on the blockchain.
+        :param partner: PKI partner signing the descriptor, used when no signature is given.
+        :param signature: Explicit signature, e.g. to send a tampered one.
+        :param domain_hash: Domain separator of a structured message.
+        :param primary_type_hash: Hash of the primary type of a structured message.
         """
         self.tx_type = tx_type
         self.address = address
