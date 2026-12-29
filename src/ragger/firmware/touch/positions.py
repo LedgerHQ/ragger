@@ -80,6 +80,20 @@ FLEX_BUTTON_ABOVE_LOWER_MIDDLE = Position(FLEX_X_CENTER, 435)
 APEX_P_BUTTON_ABOVE_LOWER_MIDDLE = Position(APEX_P_X_CENTER, 312)
 APEX_M_BUTTON_ABOVE_LOWER_MIDDLE = Position(APEX_M_X_CENTER, 312)
 
+# Regular order of the keys, which differs for the digits on a shuffled keypad
+KEYPAD_KEYS = (
+    ("1", "2", "3"),
+    ("4", "5", "6"),
+    ("7", "8", "9"),
+    ("back", "0", "validate"),
+)
+
+
+def _keypad_positions(columns: tuple[int, ...], rows: tuple[int, ...]) -> dict[str, Position]:
+    """Return the position of each keypad key, from the centers of the columns and rows."""
+    return {key: Position(x, y) for keys, y in zip(KEYPAD_KEYS, rows, strict=True) for key, x in zip(keys, columns, strict=True)}
+
+
 POSITIONS = {
     "Center": {
         DeviceType.STAX: STAX_CENTER,
@@ -701,79 +715,10 @@ POSITIONS = {
         },
     },
     "Keypad": {
-        # Regular order of the digits, which differs on a shuffled keypad
-        DeviceType.STAX: {
-            # first line
-            "1": Position(67, 308),
-            "2": Position(200, 308),
-            "3": Position(333, 308),
-            # second line
-            "4": Position(67, 412),
-            "5": Position(200, 412),
-            "6": Position(333, 412),
-            # third line
-            "7": Position(67, 516),
-            "8": Position(200, 516),
-            "9": Position(333, 516),
-            # fourth and last line
-            "back": Position(67, 620),
-            "0": Position(200, 620),
-            "validate": Position(333, 620),
-        },
-        DeviceType.FLEX: {
-            # first line
-            "1": Position(80, 292),
-            "2": Position(240, 292),
-            "3": Position(400, 292),
-            # second line
-            "4": Position(80, 380),
-            "5": Position(240, 380),
-            "6": Position(400, 380),
-            # third line
-            "7": Position(80, 468),
-            "8": Position(240, 468),
-            "9": Position(400, 468),
-            # fourth and last line
-            "back": Position(80, 556),
-            "0": Position(240, 556),
-            "validate": Position(400, 556),
-        },
-        DeviceType.APEX_P: {
-            # first line
-            "1": Position(50, 190),
-            "2": Position(150, 190),
-            "3": Position(250, 190),
-            # second line
-            "4": Position(50, 250),
-            "5": Position(150, 250),
-            "6": Position(250, 250),
-            # third line
-            "7": Position(50, 310),
-            "8": Position(150, 310),
-            "9": Position(250, 310),
-            # fourth and last line
-            "back": Position(50, 370),
-            "0": Position(150, 370),
-            "validate": Position(250, 370),
-        },
-        DeviceType.APEX_M: {
-            # first line
-            "1": Position(50, 190),
-            "2": Position(150, 190),
-            "3": Position(250, 190),
-            # second line
-            "4": Position(50, 250),
-            "5": Position(150, 250),
-            "6": Position(250, 250),
-            # third line
-            "7": Position(50, 310),
-            "8": Position(150, 310),
-            "9": Position(250, 310),
-            # fourth and last line
-            "back": Position(50, 370),
-            "0": Position(150, 370),
-            "validate": Position(250, 370),
-        },
+        DeviceType.STAX: _keypad_positions((67, 200, 333), (308, 412, 516, 620)),
+        DeviceType.FLEX: _keypad_positions((80, 240, 400), (292, 380, 468, 556)),
+        DeviceType.APEX_P: _keypad_positions((50, 150, 250), (190, 250, 310, 370)),
+        DeviceType.APEX_M: _keypad_positions((50, 150, 250), (190, 250, 310, 370)),
     },
     "TappableCenter": {
         DeviceType.STAX: STAX_CENTER,
