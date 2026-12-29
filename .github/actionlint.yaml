@@ -3,3 +3,4 @@ self-hosted-runner:
   labels:
     - public-ledgerhq-shared-small
     - speculos-builder-2c-arm64-ubuntu_2404
+    - ubuntu-24.04
