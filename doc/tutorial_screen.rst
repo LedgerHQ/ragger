@@ -1,7 +1,7 @@
 .. _tutorial_screen:
 
 Complex UI management - touchable screen devices
-===================================
+================================================
 
 Interacting programmatically with an application tends to be a non-trivial
 thing, as complex processes (like performing a complete transaction) have to be
