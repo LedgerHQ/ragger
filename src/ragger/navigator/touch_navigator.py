@@ -55,6 +55,9 @@ class TouchNavigator(Navigator):
             NavInsID.KB_LETTERS_WRITE: screen.full_keyboard_letters.write,
             NavInsID.KB_SPECIAL_CHAR_1_WRITE: screen.full_keyboard_special_characters_1.write,
             NavInsID.KB_SPECIAL_CHAR_2_WRITE: screen.full_keyboard_special_characters_2.write,
+            NavInsID.KEYPAD_WRITE: screen.keypad.write,
+            NavInsID.KEYPAD_BACK: screen.keypad.back,
+            NavInsID.KEYPAD_VALIDATE: screen.keypad.validate,
             # possible footers
             NavInsID.CENTERED_FOOTER_TAP: screen.centered_footer.tap,
             NavInsID.CANCEL_FOOTER_TAP: screen.cancel_footer.tap,
@@ -83,6 +86,7 @@ class TouchNavigator(Navigator):
             NavInsID.USE_CASE_VIEW_DETAILS_PREVIOUS: screen.view_details.previous,
             NavInsID.USE_CASE_VIEW_DETAILS_NEXT: screen.view_details.next,
             NavInsID.USE_CASE_ADDRESS_CONFIRMATION_TAP: screen.address_confirmation.tap,
+            NavInsID.USE_CASE_ADDRESS_CONFIRMATION_SHOW_QR: screen.address_confirmation.show_qr,
             NavInsID.USE_CASE_ADDRESS_CONFIRMATION_EXIT_QR: screen.address_confirmation.exit_qr,
             NavInsID.USE_CASE_ADDRESS_CONFIRMATION_CONFIRM: screen.address_confirmation.confirm,
             NavInsID.USE_CASE_ADDRESS_CONFIRMATION_CANCEL: screen.address_confirmation.cancel,

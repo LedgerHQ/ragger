@@ -160,14 +160,13 @@ class RegisterIdentity(AddressBookCommand):
         hmac_proof: bytes | None = None,
     ) -> None:
         """
-        Args:
-            identifier: Unique identifier for the contact
-            contact_name: Name of the contact (max 32 chars, printable ASCII)
-            scope: Scope/namespace for the identifier (max 32 chars)
-            blockchain_family: Blockchain family of the identifier
-            chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
-            group_handle: Optional 64-byte group handle to link this identifier to an existing group
-            hmac_proof: Optional HMAC_NAME required when group_handle is provided
+        :param identifier: Unique identifier for the contact
+        :param contact_name: Name of the contact (max 32 chars, printable ASCII)
+        :param scope: Scope/namespace for the identifier (max 32 chars)
+        :param blockchain_family: Blockchain family of the identifier
+        :param chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
+        :param group_handle: Optional 64-byte group handle to link this identifier to an existing group
+        :param hmac_proof: Optional HMAC_NAME required when group_handle is provided
         """
         self.identifier = identifier
         self.contact_name = contact_name
@@ -222,11 +221,10 @@ class EditContactName(AddressBookCommand):
         group_handle: bytes,
     ) -> None:
         """
-        Args:
-            old_contact_name: Current (old) name of the contact
-            new_contact_name: New name to assign to the contact
-            hmac_proof: HMAC_NAME from the original Register Identity response
-            group_handle: 64-byte group handle received from the Register Identity response
+        :param old_contact_name: Current (old) name of the contact
+        :param new_contact_name: New name to assign to the contact
+        :param hmac_proof: HMAC_NAME from the original Register Identity response
+        :param group_handle: 64-byte group handle received from the Register Identity response
         """
         self.old_contact_name = old_contact_name
         self.new_contact_name = new_contact_name
@@ -274,16 +272,15 @@ class EditIdentifier(AddressBookCommand):
         chain_id: int | None = None,
     ) -> None:
         """
-        Args:
-            old_identifier: Current (old) identifier bytes
-            new_identifier: New identifier for the contact
-            contact_name: Name of the contact (unchanged, for display)
-            scope: Scope/namespace for the identifier (unchanged)
-            hmac_proof: HMAC_NAME from the original Register Identity response
-            hmac_rest: HMAC_REST from the original Register Identity response
-            group_handle: 64-byte group handle received from the Register Identity response
-            blockchain_family: Blockchain family of the identifier
-            chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
+        :param old_identifier: Current (old) identifier bytes
+        :param new_identifier: New identifier for the contact
+        :param contact_name: Name of the contact (unchanged, for display)
+        :param scope: Scope/namespace for the identifier (unchanged)
+        :param hmac_proof: HMAC_NAME from the original Register Identity response
+        :param hmac_rest: HMAC_REST from the original Register Identity response
+        :param group_handle: 64-byte group handle received from the Register Identity response
+        :param blockchain_family: Blockchain family of the identifier
+        :param chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
         """
         self.old_identifier = old_identifier
         self.new_identifier = new_identifier
@@ -341,16 +338,15 @@ class EditScope(AddressBookCommand):
         chain_id: int | None = None,
     ) -> None:
         """
-        Args:
-            old_scope: Current (old) scope of the contact
-            new_scope: New scope to assign to the contact
-            identifier: Raw identifier bytes
-            contact_name: Name of the contact (unchanged, for display)
-            hmac_proof: HMAC_NAME from the original Register Identity response
-            hmac_rest: HMAC_REST from the original Register Identity response
-            group_handle: 64-byte group handle received from the Register Identity response
-            blockchain_family: Blockchain family of the identifier
-            chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
+        :param old_scope: Current (old) scope of the contact
+        :param new_scope: New scope to assign to the contact
+        :param identifier: Raw identifier bytes
+        :param contact_name: Name of the contact (unchanged, for display)
+        :param hmac_proof: HMAC_NAME from the original Register Identity response
+        :param hmac_rest: HMAC_REST from the original Register Identity response
+        :param group_handle: 64-byte group handle received from the Register Identity response
+        :param blockchain_family: Blockchain family of the identifier
+        :param chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
         """
         self.old_scope = old_scope
         self.new_scope = new_scope
@@ -405,11 +401,10 @@ class RegisterLedgerAccount(AddressBookCommand):
         chain_id: int | None = None,
     ) -> None:
         """
-        Args:
-            contact_name: Name for this contact
-            derivation_path: BIP32 derivation path as string (e.g., "m/44'/60'/0'/0/0")
-            blockchain_family: Blockchain family of the account
-            chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
+        :param contact_name: Name for this contact
+        :param derivation_path: BIP32 derivation path as string (e.g., "m/44'/60'/0'/0/0")
+        :param blockchain_family: Blockchain family of the account
+        :param chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
         """
         self.contact_name = contact_name
         self.derivation_path = derivation_path
@@ -448,13 +443,12 @@ class EditLedgerAccount(AddressBookCommand):
         chain_id: int | None = None,
     ) -> None:
         """
-        Args:
-            old_account_name: Current name of the account
-            new_account_name: New name to assign to the account
-            derivation_path: BIP32 path used to derive the HMAC key on device
-            hmac_proof: HMAC Proof of Registration from the previous registration
-            blockchain_family: Blockchain family of the account
-            chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
+        :param old_account_name: Current name of the account
+        :param new_account_name: New name to assign to the account
+        :param derivation_path: BIP32 path used to derive the HMAC key on device
+        :param hmac_proof: HMAC Proof of Registration from the previous registration
+        :param blockchain_family: Blockchain family of the account
+        :param chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
         """
         self.old_account_name = old_account_name
         self.new_account_name = new_account_name
@@ -511,15 +505,14 @@ class ProvideContact(AddressBookCommand):
         chain_id: int | None = None,
     ) -> None:
         """
-        Args:
-            identifier:       Raw identifier bytes
-            group_handle:     64-byte group handle from the Register Identity response
-            hmac_name:        HMAC_PROOF (32 B) from the Register Identity response
-            hmac_rest:        HMAC_REST  (32 B) from the Register Identity response
-            contact_name:     Human-readable name bound to the identifier
-            scope:            Scope/namespace for the identifier
-            blockchain_family: Blockchain family of the identifier
-            chain_id:         Chain ID for the network (optional, typically used for Ethereum-like chains)
+        :param identifier: Raw identifier bytes
+        :param group_handle: 64-byte group handle from the Register Identity response
+        :param hmac_name: HMAC_PROOF (32 B) from the Register Identity response
+        :param hmac_rest: HMAC_REST  (32 B) from the Register Identity response
+        :param contact_name: Human-readable name bound to the identifier
+        :param scope: Scope/namespace for the identifier
+        :param blockchain_family: Blockchain family of the identifier
+        :param chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
         """
         self.identifier = identifier
         self.group_handle = group_handle
@@ -577,12 +570,11 @@ class ProvideLedgerAccountContact(AddressBookCommand):
         chain_id: int | None = None,
     ) -> None:
         """
-        Args:
-            hmac_proof:      32-byte HMAC proof from the Register Ledger Account response
-            contact_name:    Human-readable account name
-            derivation_path: BIP32 path used to derive the identifier and the HMAC key
-            blockchain_family: Blockchain family of the account
-            chain_id:        Chain ID for the network (optional, typically used for Ethereum-like chains)
+        :param hmac_proof: 32-byte HMAC proof from the Register Ledger Account response
+        :param contact_name: Human-readable account name
+        :param derivation_path: BIP32 path used to derive the identifier and the HMAC key
+        :param blockchain_family: Blockchain family of the account
+        :param chain_id: Chain ID for the network (optional, typically used for Ethereum-like chains)
         """
         self.hmac_proof = hmac_proof
         self.contact_name = contact_name

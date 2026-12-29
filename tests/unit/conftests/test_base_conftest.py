@@ -70,6 +70,14 @@ class TestBaseConftest(TestCase):
             self.assertEqual(result_app, app_path)
             self.assertEqual(result_args, {"args": [arg, "--seed", self.seed]})
 
+    def test_prepare_speculos_args_with_api_level(self):
+        with temporary_directory() as temp_dir:
+            app_path, _ = prepare_base_dir(temp_dir)
+            with patch("ragger.conftest.base_conftest.Manifest", ManifestMock):
+                result_app, result_args = bc.prepare_speculos_args(temp_dir, self.stax, False, False, self.seed, [], api_level=26)
+            self.assertEqual(result_app, app_path)
+            self.assertEqual(result_args, {"args": ["--apiLevel", "26", "--seed", self.seed]})
+
     def test_prepare_speculos_args_simple_with_gui(self):
         with temporary_directory() as temp_dir:
             app_path, _ = prepare_base_dir(temp_dir)

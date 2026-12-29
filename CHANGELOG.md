@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- conftest: `--api-level` sets the API level used by Speculos, needed for applications built from the SDK master branch
+- Touch `Keypad` layout, with the `KEYPAD_WRITE`, `KEYPAD_BACK` and `KEYPAD_VALIDATE` navigation instructions.
+  Shuffled digits are supported with the Speculos backend, and a `TimeoutError` is raised if a digit is not displayed
+- Touch `UseCaseAddressConfirmation`: `show_qr`, with the `USE_CASE_ADDRESS_CONFIRMATION_SHOW_QR` navigation instruction,
+  opens the address QR code
+
+### Changed
+
+- Speculos backend: `--model` is no longer given to Speculos, which reads the device model from the application binary.
+  A `ValueError` is raised if the binary was not built for the requested device, or has no `ledger.target` section
+
+### Removed
+
+- Navigator: unused `GOLDEN_INSTRUCTION_SLEEP_MULTIPLIER_FIRST`, `GOLDEN_INSTRUCTION_SLEEP_MULTIPLIER_MIDDLE` and
+  `GOLDEN_INSTRUCTION_SLEEP_MULTIPLIER_LAST` constants. `LAST_SCREEN_UPDATE_TIMEOUT` is renamed `SCREEN_UPDATE_TIMEOUT`
+
+### Fixed
+
+- Touch `ChoiceList`: the 6th choice is supported on Stax, and an index out of the device range raises a `ValueError`
+  instead of a `KeyError`
+- Touch `Suggestions`: the 2nd suggestion is at the right height on Apex, and an index out of the device range raises a
+  `ValueError` instead of a `KeyError`
+- Navigator: with the Speculos backend, an intermediate screen no longer fails the snapshot comparison, the expected
+  screen is awaited for up to 2 seconds
+- Navigator: with a physical backend, `navigate_until_text*` no longer replaces an explicit `timeout=30` by 200 seconds
+
 ## [1.50.0] - 2026-11-24
 
 ### Added

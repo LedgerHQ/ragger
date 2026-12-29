@@ -1,5 +1,5 @@
 from unittest import TestCase
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 from ledgered.devices import Devices, DeviceType
 
@@ -58,6 +58,39 @@ class TestFullScreen(TestCase):
             self.assertEqual(self.backend.finger_touch.call_count, call_number)
             self.assertEqual(self.backend.finger_touch.call_args, ((*position[index],),))
 
+    def test_choice_list_bounds(self):
+        for device_type, last_index in [
+            (DeviceType.STAX, 6),
+            (DeviceType.FLEX, 5),
+            (DeviceType.APEX_P, 5),
+            (DeviceType.APEX_M, 5),
+        ]:
+            device = Devices.get_by_type(device_type)
+            choice_list = FullScreen(self.backend, device).choice_list
+            for index in range(1, last_index + 1):
+                choice_list.choose(index)
+                _, y = self.backend.finger_touch.call_args.args
+                self.assertLess(y, device.resolution.y)
+            for index in (0, last_index + 1):
+                with self.assertRaises(ValueError):
+                    choice_list.choose(index)
+
+    def test_suggestions_bounds(self):
+        for device_type, last_index in [
+            (DeviceType.STAX, 4),
+            (DeviceType.FLEX, 2),
+            (DeviceType.APEX_P, 2),
+            (DeviceType.APEX_M, 2),
+        ]:
+            suggestions = FullScreen(self.backend, Devices.get_by_type(device_type)).suggestions
+            for index in range(1, last_index + 1):
+                suggestions.choose(index)
+            for index in (0, last_index + 1):
+                with self.assertRaises(ValueError):
+                    suggestions.choose(index)
+            # suggestions are displayed by rows of two
+            self.assertEqual(suggestions.positions[1].y, suggestions.positions[2].y)
+
     def test_keyboards_common_functions(self):
         layouts_word_positions = [
             (
@@ -80,6 +113,11 @@ class TestFullScreen(TestCase):
                 "[$?~+*|",
                 POSITIONS["FullKeyboardSpecialCharacters2"][self.device.type],
             ),
+            (
+                self.screen.keypad,
+                "0123456789",
+                POSITIONS["Keypad"][self.device.type],
+            ),
         ]
         self.assertEqual(self.backend.finger_touch.call_count, 0)
         for layout, word, positions in layouts_word_positions:
@@ -94,6 +132,47 @@ class TestFullScreen(TestCase):
             self.assertEqual(self.backend.finger_touch.call_args, ((*positions["back"],),))
 
             self.backend.finger_touch.reset_mock()
+
+    def test_address_confirmation_show_qr(self):
+        self.screen.address_confirmation.show_qr()
+        self.backend.finger_touch.assert_called_once_with(*POSITIONS["UseCaseAddressConfirmation"][self.device.type]["show_qr"])
+
+    def test_keypad_shuffled(self):
+        positions = POSITIONS["Keypad"][self.device.type]
+        # "1" is also displayed above the keypad, and is on the key of the regular "7"
+        self.backend.get_current_screen_content.return_value = {
+            "events": [
+                {"text": "8", "x": 189, "y": 284, "w": 1, "h": 416},
+                {"text": "1", "x": 59, "y": 492, "w": 1, "h": 416},
+                {"text": "1", "x": 200, "y": 160, "w": 10, "h": 40},
+            ]
+        }
+        self.screen.keypad.write("18")
+        self.assertEqual(
+            self.backend.finger_touch.call_args_list,
+            [((*positions["7"],),), ((*positions["2"],),)],
+        )
+
+    def test_keypad_intermediate_screen(self):
+        self.backend.get_current_screen_content.side_effect = [
+            {"events": [{"text": "Processing", "x": 100, "y": 300, "w": 200, "h": 40}]},
+            {"events": [{"text": "1", "x": 59, "y": 492, "w": 1, "h": 416}]},
+        ]
+        with patch("ragger.firmware.touch.layouts.sleep"):
+            self.screen.keypad.write("1")
+        self.backend.send_tick.assert_called_once_with()
+        self.backend.finger_touch.assert_called_once_with(*POSITIONS["Keypad"][self.device.type]["7"])
+
+    def test_keypad_digit_not_found(self):
+        self.backend.get_current_screen_content.return_value = {"events": []}
+        with patch("ragger.firmware.touch.layouts.sleep"):
+            with self.assertRaises(TimeoutError):
+                self.screen.keypad.write("1")
+        self.backend.finger_touch.assert_not_called()
+
+    def test_keypad_validate(self):
+        self.screen.keypad.validate()
+        self.backend.finger_touch.assert_called_once_with(*POSITIONS["Keypad"][self.device.type]["validate"])
 
     def test_keyboards_change_layout(self):
         layouts_positions = [

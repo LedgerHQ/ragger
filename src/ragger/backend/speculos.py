@@ -110,7 +110,7 @@ class SpeculosBackend(BackendInterface):
         self._coverage_trace_dir = coverage_trace_dir
         self._coverage_device_name = device.name
         # crafting Speculos arguments
-        args = ["--model", device.name]
+        args: list[str] = []
         speculos_args: list = kwargs.get(self._ARGS_KEY, list())
         if not isinstance(speculos_args, list):
             raise TypeError(f"'{self._ARGS_KEY}' ({speculos_args}) keyword argument must be a list of arguments")
@@ -138,6 +138,12 @@ class SpeculosBackend(BackendInterface):
             # In real life, the application is the path to the elf file, always present
             bin_data = binary.LedgerBinaryApp(application)
             self.sdk_graphics = GraphicalLibrary.from_string(bin_data.sections.sdk_graphics)
+            # Speculos emulates the device the elf was built for
+            target = bin_data.sections.target
+            if target is None:
+                raise ValueError(f"'{application}' has no 'ledger.target' section, its device model is unknown")
+            if target != device.name and target not in device.names:
+                raise ValueError(f"'{application}' was built for '{target}', not for '{device.name}'")
 
         self.logger.info("Speculos binary: '%s'", application)
         self.logger.info("SDK Library: '%s'", self.sdk_graphics)
@@ -378,6 +384,16 @@ class SpeculosBackend(BackendInterface):
 
         # Update self._last_screenshot to use it as reference for next calls
         self._last_screenshot = screenshot
+
+    def update_reference_screen(self) -> None:
+        """
+        Use the current screen as reference for the next screen change, without waiting.
+
+        :return: None
+        :rtype: NoneType
+        """
+        self._check_async_error()
+        self._last_screenshot = BytesIO(self._client.get_screenshot())
 
     def wait_for_home_screen(self, timeout: float = 10.0) -> None:
         if screenshot_equal(self._last_screenshot, self._home_screenshot):

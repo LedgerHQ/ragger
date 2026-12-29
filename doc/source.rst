@@ -99,10 +99,10 @@ should expect. This is declared with this class:
    .. autoattribute:: APEX_M
 
 ``ragger.firmware.touch``
-++++++++++++++++++++++++
++++++++++++++++++++++++++
 
 ``ragger.firmware.touch.screen``
-'''''''''''''''''''''''''''''''
+''''''''''''''''''''''''''''''''
 
 .. automodule:: ragger.firmware.touch.screen
    :members:
@@ -115,7 +115,7 @@ should expect. This is declared with this class:
    :undoc-members:
 
 ``ragger.firmware.touch.use_cases``
-''''''''''''''''''''''''''''''''''
+'''''''''''''''''''''''''''''''''''
 
 .. automodule:: ragger.firmware.touch.use_cases
    :members:
@@ -197,7 +197,9 @@ Generic TLV serialization primitives and the Trust Services tag/enum registry.
 ``ragger.utils.misc``
 +++++++++++++++++++++
 
-.. autofunction:: ragger.utils.misc.app_path_from_app_name
+.. autofunction:: ragger.utils.misc.find_application
+
+.. autofunction:: ragger.utils.misc.find_library_application
 
 ``ragger.utils.coverage``
 +++++++++++++++++++++++++

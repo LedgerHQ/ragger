@@ -19,13 +19,16 @@ command line, which should look like:
 
 .. code-block:: bash
 
-  /usr/bin/python3 -m speculos --model nanos --sdk 2.1 --display headless /<absolute_path>/<application_name>.elf
+  /usr/bin/python3 -m speculos --display headless --api-port 5000 --apdu-port 5001 /<absolute_path>/<application_name>.elf
 
 Try and launch this command line by itself to try and see the original error. It
 could be that:
 
 - the application ELF file does not exists
-- the ``model`` or ``sdk`` version does not exists
+- the device model or the API level of the application is not supported by the
+  installed Speculos version
+- the application is built from the SDK master branch, and its API level must be
+  given with ``--api-level``
 - Speculos is already started elsewhere, and the network port are not available
 - Speculos is not installed
 - ``qemu-arm-static`` (used by Speculos under the hook) is not installed
@@ -64,3 +67,25 @@ instance. This behavior can be change with the three other options:
 
 From that, every higher-level error management can be performed on top of
 ``Ragger``.
+
+Why does my navigation randomly catch an intermediate screen?
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+After each instruction, ``Ragger`` waits for the screen to change. Some actions
+trigger several changes in a row, for instance writing a word on a keyboard, or
+selecting an item in a list. Depending on the speed of the host, the first change
+can be an intermediate screen.
+
+When comparing :term:`golden snapshots <Golden snapshot>` with the
+:py:class:`SpeculosBackend <ragger.backend.SpeculosBackend>`, the expected screen
+is awaited for up to 2 seconds. In the other cases, an intermediate screen can
+still be caught:
+
+- without snapshot comparison (``navigate``), the next instruction can be played
+  too early,
+- with ``--golden_run``, the intermediate screen can be recorded: always review
+  the generated snapshots.
+
+Rather than adding arbitrary ``sleep``, wait for a text of the expected screen,
+with the ``NavInsID.WAIT_FOR_TEXT_ON_SCREEN`` instruction or the
+``navigate_until_text`` and ``navigate_until_text_and_compare`` methods.

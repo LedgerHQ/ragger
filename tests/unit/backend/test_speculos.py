@@ -1,8 +1,11 @@
 from io import BytesIO
 from os import environ
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 from unittest import TestCase
 from unittest.mock import MagicMock, patch
 
+from ledgered.binary import Sections
 from ledgered.devices import Devices, DeviceType
 
 from ragger.backend import SpeculosBackend
@@ -44,6 +47,43 @@ class TestSpeculosBackend(TestCase):
         b3 = SpeculosBackend(APPNAME, self.nanos, args=["--apdu-port", str(apdu_port)])
         self.assertEqual(b3._api_port, b3._DEFAULT_API_PORT)
         self.assertEqual(b3._apdu_port, apdu_port)
+
+    def test___init__no_model_argument(self):
+        with patch("ragger.backend.speculos.SpeculosClient") as patched_client:
+            SpeculosBackend(APPNAME, self.nanos)
+        self.assertNotIn("--model", patched_client.call_args.kwargs["args"])
+
+    def _init_with_target(self, device_type: DeviceType, target: str | None):
+        with (
+            patch("ragger.backend.speculos.SpeculosClient"),
+            patch("ragger.backend.speculos.binary.LedgerBinaryApp") as patched_binary,
+            NamedTemporaryFile() as elf,
+        ):
+            patched_binary.return_value.sections = Sections(target=target)
+            SpeculosBackend(Path(elf.name), Devices.get_by_type(device_type))
+
+    def test___init__elf_target_ok(self):
+        self._init_with_target(DeviceType.STAX, "stax")
+        self._init_with_target(DeviceType.NANOSP, "nanos2")
+        self._init_with_target(DeviceType.NANOSP, "nanosp")
+
+    def test___init__elf_target_mismatch(self):
+        with self.assertRaises(ValueError):
+            self._init_with_target(DeviceType.STAX, "flex")
+
+    def test___init__elf_target_missing(self):
+        with self.assertRaises(ValueError):
+            self._init_with_target(DeviceType.STAX, None)
+
+    def test_update_reference_screen(self):
+        with patch("ragger.backend.speculos.SpeculosClient"):
+            backend = SpeculosBackend(APPNAME, self.nanos)
+        backend._client.get_screenshot.return_value = b"current screen"
+        # The screen is already the reference one
+        backend._last_screenshot = BytesIO(b"current screen")
+        backend.update_reference_screen()
+        self.assertEqual(backend._last_screenshot.getvalue(), b"current screen")
+        backend._client.ticker_ctl.assert_not_called()
 
     def test___init__xdist_worker_ports(self):
         with patch.dict(environ, {"PYTEST_XDIST_WORKER": "gw3"}):

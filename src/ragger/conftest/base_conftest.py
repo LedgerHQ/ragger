@@ -81,6 +81,13 @@ def pytest_addoption(parser):
     )
     parser.addoption("--seed", action="store", default=None, help="Set a custom seed")
     parser.addoption(
+        "--api-level",
+        type=int,
+        default=None,
+        help="Set the API level used by Speculos. Only needed when the application is built from "
+        "the SDK master branch, otherwise it is read from the application binary.",
+    )
+    parser.addoption(
         "--ignore-missing-binaries",
         action="store_true",
         default=False,
@@ -172,6 +179,11 @@ def log_apdu_file(request, pytestconfig, full_test_name: str):
 @pytest.fixture(scope="session")
 def cli_user_seed(pytestconfig):
     return pytestconfig.getoption("seed")
+
+
+@pytest.fixture(scope="session")
+def cli_api_level(pytestconfig) -> int | None:
+    return pytestconfig.getoption("api_level")
 
 
 @pytest.fixture(scope="session")
@@ -406,6 +418,7 @@ def prepare_speculos_args(
     additional_args: list[str],
     verbose_speculos: bool = False,
     ignore_missing_binaries: bool = False,
+    api_level: int | None = None,
 ):
     speculos_args = additional_args.copy()
 
@@ -416,6 +429,9 @@ def prepare_speculos_args(
 
     if verbose_speculos:
         speculos_args += ["--verbose"]
+
+    if api_level is not None:
+        speculos_args += ["--apiLevel", str(api_level)]
 
     device_name = device.name
     if device_name == "nanosp":
@@ -519,6 +535,7 @@ def create_backend(
     verbose_speculos: bool = False,
     ignore_missing_binaries: bool = False,
     coverage_trace_dir: Path | None = None,
+    api_level: int | None = None,
 ) -> BackendInterface:
     if backend_name.lower() == "ledgercomm":
         return LedgerCommBackend(
@@ -539,6 +556,7 @@ def create_backend(
             additional_speculos_arguments,
             verbose_speculos,
             ignore_missing_binaries,
+            api_level,
         )
         return SpeculosBackend(
             main_app_path,
@@ -568,6 +586,7 @@ def backend(
     verbose_speculos: bool,
     ignore_missing_binaries: bool,
     coverage_enabled: bool,
+    cli_api_level: int | None,
 ) -> Generator[BackendInterface, None, None]:
     # to separate the test name and its following logs
     print("")
@@ -588,6 +607,7 @@ def backend(
             verbose_speculos,
             ignore_missing_binaries,
             coverage_trace_dir,
+            cli_api_level,
         )
     except MissingElfError as e:
         pytest.fail(f"Missing ELF: {e}")

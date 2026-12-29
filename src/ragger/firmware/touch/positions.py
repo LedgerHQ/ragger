@@ -80,6 +80,20 @@ FLEX_BUTTON_ABOVE_LOWER_MIDDLE = Position(FLEX_X_CENTER, 435)
 APEX_P_BUTTON_ABOVE_LOWER_MIDDLE = Position(APEX_P_X_CENTER, 312)
 APEX_M_BUTTON_ABOVE_LOWER_MIDDLE = Position(APEX_M_X_CENTER, 312)
 
+# Regular order of the keys, which differs for the digits on a shuffled keypad
+KEYPAD_KEYS = (
+    ("1", "2", "3"),
+    ("4", "5", "6"),
+    ("7", "8", "9"),
+    ("back", "0", "validate"),
+)
+
+
+def _keypad_positions(columns: tuple[int, ...], rows: tuple[int, ...]) -> dict[str, Position]:
+    """Return the position of each keypad key, from the centers of the columns and rows."""
+    return {key: Position(x, y) for keys, y in zip(KEYPAD_KEYS, rows, strict=True) for key, x in zip(keys, columns, strict=True)}
+
+
 POSITIONS = {
     "Center": {
         DeviceType.STAX: STAX_CENTER,
@@ -89,12 +103,13 @@ POSITIONS = {
     },
     "ChoiceList": {
         DeviceType.STAX: {
-            # Up to 5 choices in a list
+            # Up to 6 choices in a list
             1: Position(STAX_X_CENTER, 140),
             2: Position(STAX_X_CENTER, 235),
             3: Position(STAX_X_CENTER, 330),
             4: Position(STAX_X_CENTER, 425),
             5: Position(STAX_X_CENTER, 520),
+            6: Position(STAX_X_CENTER, 615),
         },
         DeviceType.FLEX: {
             # Up to 5 choices in a list
@@ -139,12 +154,12 @@ POSITIONS = {
         DeviceType.APEX_P: {
             # On Apex, suggestions are on a single line
             1: Position(80, 190),
-            2: Position(220, 300),
+            2: Position(220, 190),
         },
         DeviceType.APEX_M: {
             # On Apex, suggestions are on a single line
             1: Position(80, 190),
-            2: Position(220, 300),
+            2: Position(220, 190),
         },
     },
     "LetterOnlyKeyboard": {
@@ -699,6 +714,12 @@ POSITIONS = {
             " ": Position(190, 370),
         },
     },
+    "Keypad": {
+        DeviceType.STAX: _keypad_positions((67, 200, 333), (308, 412, 516, 620)),
+        DeviceType.FLEX: _keypad_positions((80, 240, 400), (292, 380, 468, 556)),
+        DeviceType.APEX_P: _keypad_positions((50, 150, 250), (190, 250, 310, 370)),
+        DeviceType.APEX_M: _keypad_positions((50, 150, 250), (190, 250, 310, 370)),
+    },
     "TappableCenter": {
         DeviceType.STAX: STAX_CENTER,
         DeviceType.FLEX: FLEX_CENTER,
@@ -914,24 +935,28 @@ POSITIONS = {
     "UseCaseAddressConfirmation": {
         DeviceType.STAX: {
             "tap": STAX_BUTTON_ABOVE_LOWER_MIDDLE,
+            "show_qr": Position(64, 520),
             "exit_qr": STAX_BUTTON_LOWER_MIDDLE,
             "confirm": STAX_BUTTON_ABOVE_LOWER_MIDDLE,
             "cancel": STAX_BUTTON_LOWER_LEFT,
         },
         DeviceType.FLEX: {
             "tap": FLEX_BUTTON_ABOVE_LOWER_MIDDLE,
+            "show_qr": Position(76, 436),
             "exit_qr": FLEX_BUTTON_LOWER_MIDDLE,
             "confirm": FLEX_BUTTON_ABOVE_LOWER_MIDDLE,
             "cancel": FLEX_BUTTON_LOWER_LEFT,
         },
         DeviceType.APEX_P: {
             "tap": APEX_P_BUTTON_ABOVE_LOWER_MIDDLE,
+            "show_qr": Position(43, 296),
             "exit_qr": APEX_P_BUTTON_LOWER_MIDDLE,
             "confirm": APEX_P_BUTTON_ABOVE_LOWER_MIDDLE,
             "cancel": APEX_P_BUTTON_LOWER_LEFT,
         },
         DeviceType.APEX_M: {
             "tap": APEX_M_BUTTON_ABOVE_LOWER_MIDDLE,
+            "show_qr": Position(43, 296),
             "exit_qr": APEX_M_BUTTON_LOWER_MIDDLE,
             "confirm": APEX_M_BUTTON_ABOVE_LOWER_MIDDLE,
             "cancel": APEX_M_BUTTON_LOWER_LEFT,

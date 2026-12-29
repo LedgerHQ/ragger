@@ -50,6 +50,9 @@ class NavInsID(BaseNavInsID):
     KB_LETTERS_WRITE = auto()
     KB_SPECIAL_CHAR_1_WRITE = auto()
     KB_SPECIAL_CHAR_2_WRITE = auto()
+    KEYPAD_WRITE = auto()
+    KEYPAD_BACK = auto()
+    KEYPAD_VALIDATE = auto()
     # possible footers
     CENTERED_FOOTER_TAP = auto()
     CANCEL_FOOTER_TAP = auto()
@@ -78,6 +81,7 @@ class NavInsID(BaseNavInsID):
     USE_CASE_VIEW_DETAILS_PREVIOUS = auto()
     USE_CASE_VIEW_DETAILS_NEXT = auto()
     USE_CASE_ADDRESS_CONFIRMATION_TAP = auto()
+    USE_CASE_ADDRESS_CONFIRMATION_SHOW_QR = auto()
     USE_CASE_ADDRESS_CONFIRMATION_EXIT_QR = auto()
     USE_CASE_ADDRESS_CONFIRMATION_CONFIRM = auto()
     USE_CASE_ADDRESS_CONFIRMATION_CANCEL = auto()

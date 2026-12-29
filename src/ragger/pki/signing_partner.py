@@ -65,12 +65,11 @@ class SigningPartner:
         sigencode=sigencode_der,
     ):
         """
-        Args:
-            pem_key_path: Path to the PEM private key file.
-            cert_pub_key_usage: PKI certificate public key usage (sent as P1 in cert APDU).
-            certificates: Mapping of DeviceType -> hex-encoded certificate data string.
-            hash_func: Hash function for PEM key loading and signing (default: SHA-256).
-            sigencode: Signature encoding function (default: DER encoding).
+        :param pem_key_path: Path to the PEM private key file.
+        :param cert_pub_key_usage: PKI certificate public key usage (sent as P1 in cert APDU).
+        :param certificates: Mapping of DeviceType -> hex-encoded certificate data string.
+        :param hash_func: Hash function for PEM key loading and signing (default: SHA-256).
+        :param sigencode: Signature encoding function (default: DER encoding).
         """
         self._cert_pub_key_usage = cert_pub_key_usage
         self._certificates = certificates
@@ -85,8 +84,7 @@ class SigningPartner:
     def get_certificate_payload(self, device_type: DeviceType) -> bytes:
         """Return the raw PKI certificate APDU bytes for the given device type.
 
-        Raises:
-            KeyError: If the device type has no certificate configured.
+        :raises KeyError: If the device type has no certificate configured.
         """
         if device_type not in self._certificates:
             raise KeyError(f"No PKI certificate for device type '{device_type}' (usage {self._cert_pub_key_usage.name})")

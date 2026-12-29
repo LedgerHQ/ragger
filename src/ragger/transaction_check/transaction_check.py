@@ -110,19 +110,18 @@ class TransactionCheck(TlvSerializable):
         signature: bytes | None = None,
     ) -> None:
         """
-        Args:
-            address: Signer address, in the chain format (raw bytes or text encoding).
-            tx_hash: Hash of the transaction or message, as computed by the app.
-            risk: Risk level.
-            category: Risk category.
-            tiny_url: Report URL.
-            partner: Provider PKI signing partner (key usage TX_SIMU_SIGNER), signing every
-                TLV but the signature, used when no signature is given.
-            simulation_type: Transaction or typed data.
-            chain_id: Chain ID, sent on 8 bytes when provided.
-            domain_hash: Domain hash of typed data.
-            provider_message: Provider message.
-            signature: Explicit signature, e.g. to send a tampered one.
+        :param address: Signer address, in the chain format (raw bytes or text encoding).
+        :param tx_hash: Hash of the transaction or message, as computed by the app.
+        :param risk: Risk level.
+        :param category: Risk category.
+        :param tiny_url: Report URL.
+        :param partner: Provider PKI signing partner (key usage TX_SIMU_SIGNER), signing every
+            TLV but the signature, used when no signature is given.
+        :param simulation_type: Transaction or typed data.
+        :param chain_id: Chain ID, sent on 8 bytes when provided.
+        :param domain_hash: Domain hash of typed data.
+        :param provider_message: Provider message.
+        :param signature: Explicit signature, e.g. to send a tampered one.
         """
         if len(tx_hash) != TRANSACTION_CHECK_HASH_LENGTH:
             raise ValueError(ERR_TX_HASH_LENGTH)
