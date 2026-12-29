@@ -35,7 +35,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           pip install -U pip
-          pip install .[doc]
+          pip install .[doc,speculos]
       - name: Generating automatic resources
         run: (cd doc && make gen_resources)
       - name: Generate the documentation

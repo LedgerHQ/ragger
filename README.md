@@ -157,11 +157,11 @@ the tests run on the three current firmwares (NanoS, NanoX and NanoS+).
 ## Documentation
 
 The complete documentation can be found [here](https://ledgerhq.github.io/ragger/).
-If you want to generate it locally, you'll need the `doc` dependencies to
-generate the documentation:
+If you want to generate it locally, you'll need Python 3.13 or later, and the
+`doc` and `speculos` dependencies:
 
 ```bash
-pip install .[doc]
+pip install .[doc,speculos]
 ```
 
 You will also need the `graphviz` package in order to generate some dependency
