@@ -1,11 +1,6 @@
 target-version = "py311"
 line-length = 130
 
-# Vendored third-party packages: not our code to lint.
-exclude = [
-    "doc/",
-]
-
 [lint]
 select = [
     "E",    # pycodestyle errors
